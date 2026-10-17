@@ -13,12 +13,7 @@ description: Use when writing or refactoring code. Includes context-dependent su
 - `writing-git-commits` - Committing changes
 
 **When applicable:**
-- `howto-code-in-typescript` - TypeScript code
 - `programming-in-react` - React frontend code
-- `howto-code-in-go` - Go code
-- `howto-code-in-python` - Python code
-- `howto-code-in-rust` - Rust code
-- `howto-develop-with-postgres` - PostgreSQL database code
 - `writing-good-tests` - Writing or reviewing tests
 
 

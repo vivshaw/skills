@@ -11,7 +11,7 @@ Modern React development using functional components, hooks, and TypeScript. Thi
 
 **Core principle:** Components are functions that return UI. State and effects are managed through hooks. Composition over inheritance always.
 
-Use `howto-code-in-typescript` for general TypeScript patterns. This skill covers React-specific usage only.
+Follow the repository's TypeScript conventions. This skill covers React-specific usage only.
 
 ## When to Use
 

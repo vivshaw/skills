@@ -48,7 +48,7 @@ def frontmatter(path: pathlib.Path) -> dict[str, str]:
 
 def test_canonical_skill_inventory() -> None:
     skill_files = sorted(SKILLS.glob("*/SKILL.md"))
-    assert len(skill_files) == 26
+    assert len(skill_files) == 21
 
     names = []
     for skill_file in skill_files:
@@ -127,11 +127,6 @@ def test_distribution_shape_and_licenses() -> None:
     bundled = {
         "coding-effectively",
         "defense-in-depth",
-        "howto-code-in-go",
-        "howto-code-in-python",
-        "howto-code-in-rust",
-        "howto-code-in-typescript",
-        "howto-develop-with-postgres",
         "programming-in-react",
         "writing-comments",
         "writing-git-commits",
