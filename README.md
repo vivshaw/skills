@@ -13,7 +13,7 @@ vivshaw/skills is a portable suite of Agent Skills for software development. It 
 
 ## Install
 
-vivshaw/skills ships the same `skills/` tree to Agent Plugins clients, Claude Code, Codex, OpenCode, and Pi. All 34 skills are included in one install. It contains no custom agents or lifecycle hooks.
+vivshaw/skills ships the same `skills/` tree to Agent Plugins clients, Claude Code, Codex, OpenCode, and Pi. All 26 skills are included in one install. It contains no custom agents or lifecycle hooks.
 
 ### Agent Plugins
 
@@ -64,7 +64,6 @@ The main workflow is research, plan, implement, review. The `.loam/` state direc
 - Workflow: design exploration, PRD writing, project planning, implementation, TDD, independent review, debugging, and branch completion.
 - Research: codebase investigation plus internet and remote-source research.
 - Coding: standards, defensive design, TypeScript, React, Go, Python, Rust, PostgreSQL, testing, comments, and commits.
-- Authoring: skills, agent directives, project context, prompt security, and package maintenance.
 - Communication: technical prose and data visualization, including palette, typography, accessibility, and reference assets.
 
 Every skill and its supporting resources live under `skills/`.

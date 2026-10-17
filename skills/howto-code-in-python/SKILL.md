@@ -173,7 +173,7 @@ Be selective. `async` is for I/O concurrency; everything else stays synchronous.
 
 ## Testing
 
-See `writing-good-tests` for what to test, and `property-based-testing` (Hypothesis, in Python) for generative cases. Python-specific:
+See `writing-good-tests` for what to test, including when property-based tests are useful. Python-specific:
 
 - **pytest with plain `assert`.** No `unittest.TestCase`, no `assertEqual`, no assertion-helper library — pytest's rewriting already gives you the diff.
 - `@pytest.mark.parametrize` for table-driven cases, with `ids=` when the auto-generated names are unreadable.

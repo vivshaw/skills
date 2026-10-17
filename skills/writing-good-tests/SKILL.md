@@ -306,7 +306,7 @@ TDD prevents most testing anti-patterns:
 
 ## Property-Based Testing
 
-For certain patterns, property-based testing provides stronger coverage than example-based tests. See `property-based-testing` for complete reference.
+For certain patterns, property-based testing provides stronger coverage than example-based tests.
 
 ### When to Use PBT
 

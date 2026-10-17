@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Removed
+
+- **skills:** Removed `managing-a-skills-package` and `maintaining-project-context`, including their supporting resources.
+
+- **skills:** Removed `writing-skills`, `writing-agents-md-files`, `writing-agent-directives`, `testing-skills-with-subagents`, `property-based-testing`, and `prompt-security-hardening`, including their supporting resources.
+
 ### Changed
 
 - **repo:** BREAKING: Renamed the repository and package to `vivshaw/skills`, with `skills@vivshaw` for Claude Code and Codex and `@vivshaw/skills` for npm.
@@ -25,6 +31,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **skills:** Design-spec writing now uses Loam Research prose guidance when installed and carries a concise fallback when it is absent.
 
 ### Removed
+
+- **skills:** Removed `managing-a-skills-package` and `maintaining-project-context`, including their supporting resources.
 
 - **repo:** BREAKING: Moved the seven skill-authoring and project-context skills to the separate Loam Meta expansion pack. Install Loam Meta to continue using them.
 - **repo:** BREAKING: Moved the 12 coding-standard, language, testing, comment, and commit skills to the separate Loam Code expansion pack. Install Loam Code to continue using them.
@@ -60,6 +68,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Removed
 
+- **skills:** Removed `managing-a-skills-package` and `maintaining-project-context`, including their supporting resources.
+
 - **repo:** BREAKING: Removed the five-plugin layout and generated per-platform copies.
 - **repo:** BREAKING: Removed custom agents, model aliases, secret-protection hooks, stop-continuation hooks, and skills about them.
 - **skills:** Removed `yoloproject` and `execute-implement-a-project-autonomously` together with their autonomous-mode documentation.
@@ -76,6 +86,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **repo:** Rewrote the README and every plugin README for clarity, and split the autonomous-run walkthrough out into `plugins/core/YOLOPROJECT.md`.
 
 ### Removed
+
+- **skills:** Removed `managing-a-skills-package` and `maintaining-project-context`, including their supporting resources.
 
 - **style:** The `using-functional-core-imperative-shell` skill is gone. Anything that dispatched it — `style:coding-effectively`, `core:executor-task`, `core:critic-code-reviewer`, and the TypeScript guidance — no longer does.
 

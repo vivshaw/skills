@@ -24,8 +24,6 @@ Examples:
 - Bug investigation: use `explore-systematic-debugging`.
 - Completion claim: use `critique-verifying-completion`.
 
-vivshaw/skills also includes coding, language, testing, comment, commit, skill-authoring, directive, packaging, project-context, technical-writing, and data-visualization guidance. Load the relevant skills from the same installation.
-
 ## Delegation
 
 vivshaw/skills names subagent capabilities rather than host-specific agent types. Honor the user's requested agent or model; otherwise choose the closest native subagent by capability. Prefer faster or cheaper tiers for bounded work and stronger reasoning for ambiguous design, adversarial review, or repeated failure.
@@ -40,7 +38,7 @@ Briefly state which skill is guiding substantial work and why. Do not turn routi
 
 Keep the answer under 200 words:
 
-1. vivshaw/skills is an opinionated collection of portable workflow skills for planning, implementation, debugging, and review, with bundled coding, authoring, technical-writing, and visualization guidance.
+1. vivshaw/skills is an opinionated collection of portable workflow skills for planning, implementation, debugging, and review, with bundled coding, technical-writing, and visualization guidance.
 2. Skills are discovered by the host and loaded when their descriptions match the work; users rarely need to invoke one manually.
 3. The main workflow is research, plan, implement, review. It produces a short spec, a milestone plan, isolated implementation tasks, and review loops that continue until clean.
 

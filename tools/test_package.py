@@ -48,7 +48,7 @@ def frontmatter(path: pathlib.Path) -> dict[str, str]:
 
 def test_canonical_skill_inventory() -> None:
     skill_files = sorted(SKILLS.glob("*/SKILL.md"))
-    assert len(skill_files) == 34
+    assert len(skill_files) == 26
 
     names = []
     for skill_file in skill_files:
@@ -124,14 +124,7 @@ def test_distribution_shape_and_licenses() -> None:
     assert not (ROOT / "hooks").exists()
     for license_file in ("LICENSE", "LICENSE.ed3d-plugins", "LICENSE.superpowers"):
         assert (ROOT / license_file).is_file()
-    extracted = {
-        "maintaining-project-context",
-        "managing-a-skills-package",
-        "prompt-security-hardening",
-        "testing-skills-with-subagents",
-        "writing-agent-directives",
-        "writing-agents-md-files",
-        "writing-skills",
+    bundled = {
         "coding-effectively",
         "defense-in-depth",
         "howto-code-in-go",
@@ -140,13 +133,12 @@ def test_distribution_shape_and_licenses() -> None:
         "howto-code-in-typescript",
         "howto-develop-with-postgres",
         "programming-in-react",
-        "property-based-testing",
         "writing-comments",
         "writing-git-commits",
         "writing-good-tests",
         "prose-writing-for-a-technical-audience",
         "visualizing-data",
     }
-    assert extracted <= {path.parent.name for path in SKILLS.glob("*/SKILL.md")}
+    assert bundled <= {path.parent.name for path in SKILLS.glob("*/SKILL.md")}
     assert (SKILLS / "visualizing-data/assets/fonts/OFL.txt").is_file()
     assert (ROOT / "tools/visualizing-data/build_swatches.py").is_file()

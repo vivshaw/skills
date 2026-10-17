@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "skills",
   "version": "7.0.0",
-  "description": "Portable skills for software development, agent authoring, technical writing, and data visualization",
+  "description": "Portable skills for software development, technical writing, and data visualization",
   "author": {
     "name": "viv shaw",
     "url": "https://github.com/vivshaw"

@@ -20,7 +20,6 @@ description: Use when writing or refactoring code. Includes context-dependent su
 - `howto-code-in-rust` - Rust code
 - `howto-develop-with-postgres` - PostgreSQL database code
 - `writing-good-tests` - Writing or reviewing tests
-- `property-based-testing` - Tests for serialization, validation, normalization, pure functions
 
 
 ## Property-Driven Design

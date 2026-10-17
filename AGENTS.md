@@ -4,7 +4,7 @@ Working guide for `vivshaw/skills`, viv shaw's portable Agent Skills package.
 
 ## What This Repo Is
 
-vivshaw/skills is one package containing 34 skills for software development, agent authoring, project context, technical prose, and data visualization. It supports Agent Plugins clients, Claude Code, Codex, OpenCode, and Pi.
+vivshaw/skills is one package containing 26 skills for software development, technical prose, and data visualization. It supports Agent Plugins clients, Claude Code, Codex, OpenCode, and Pi.
 
 ## Structure
 
@@ -30,13 +30,11 @@ Use Playwright's isolated browser for visualization checks. Never launch an inst
 
 ## Required Tooling
 
-Use the bundled `writing-skills`, `testing-skills-with-subagents`, `writing-agent-directives`, and `managing-a-skills-package` guidance to develop vivshaw/skills.
-
 The Python toolchain supports repository checks. See `docs/CONTRIBUTING.md`.
 
 ## Adding Skills
 
-1. Use `writing-skills` and `testing-skills-with-subagents`.
+1. Check the existing skills for overlap before adding a new one.
 2. Create `skills/<name>/SKILL.md` with Agent Skills-compatible `name` and `description` frontmatter.
 3. Keep substantive behavior portable; isolate unavoidable host behavior in a thin adapter.
 4. Use bare globally unique skill names in references.

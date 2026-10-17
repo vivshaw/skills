@@ -23,7 +23,7 @@
     {
       "name": "skills",
       "source": "./",
-      "description": "Portable skills for software development, agent authoring, technical writing, and data visualization",
+      "description": "Portable skills for software development, technical writing, and data visualization",
       "version": "7.0.0"
     }
   ]
