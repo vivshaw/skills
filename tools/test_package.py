@@ -48,7 +48,7 @@ def frontmatter(path: pathlib.Path) -> dict[str, str]:
 
 def test_canonical_skill_inventory() -> None:
     skill_files = sorted(SKILLS.glob("*/SKILL.md"))
-    assert len(skill_files) == 21
+    assert len(skill_files) == 22
 
     names = []
     for skill_file in skill_files:
@@ -122,8 +122,14 @@ def test_distribution_shape_and_licenses() -> None:
     assert not any(path.is_file() for path in (ROOT / "plugins").glob("**/*"))
     assert not (ROOT / "agents").exists()
     assert not (ROOT / "hooks").exists()
-    for license_file in ("LICENSE", "LICENSE.ed3d-plugins", "LICENSE.superpowers"):
+    for license_file in (
+        "LICENSE",
+        "LICENSE.ed3d-plugins",
+        "LICENSE.superpowers",
+        "LICENSE.SimpleEnglish",
+    ):
         assert (ROOT / license_file).is_file()
+        assert license_file in load_json("package.json")["files"]
     bundled = {
         "coding-effectively",
         "defense-in-depth",
@@ -132,6 +138,7 @@ def test_distribution_shape_and_licenses() -> None:
         "writing-git-commits",
         "writing-good-tests",
         "prose-writing-for-a-technical-audience",
+        "simple-english",
         "visualizing-data",
     }
     assert bundled <= {path.parent.name for path in SKILLS.glob("*/SKILL.md")}

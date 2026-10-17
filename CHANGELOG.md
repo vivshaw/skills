@@ -8,11 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Removed
 
-- **skills:** Removed `howto-code-in-go`, `howto-code-in-python`, `howto-code-in-rust`, `howto-code-in-typescript`, and `howto-develop-with-postgres`, including their supporting resources.
-
-- **skills:** Removed `managing-a-skills-package` and `maintaining-project-context`, including their supporting resources.
-
-- **skills:** Removed `writing-skills`, `writing-agents-md-files`, `writing-agent-directives`, `testing-skills-with-subagents`, `property-based-testing`, and `prompt-security-hardening`, including their supporting resources.
+- **skills:** BREAKING: Removed many meta and coding skills that are no longer useful with current gen agents.
 
 ### Changed
 

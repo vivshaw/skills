@@ -13,7 +13,8 @@
     "plugin.json",
     "LICENSE",
     "LICENSE.ed3d-plugins",
-    "LICENSE.superpowers"
+    "LICENSE.superpowers",
+    "LICENSE.SimpleEnglish"
   ],
   "keywords": [
     "agent-plugins",

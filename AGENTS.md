@@ -4,7 +4,7 @@ Working guide for `vivshaw/skills`, viv shaw's portable Agent Skills package.
 
 ## What This Repo Is
 
-vivshaw/skills is one package containing 21 skills for software development, technical prose, and data visualization. It supports Agent Plugins clients, Claude Code, Codex, OpenCode, and Pi.
+vivshaw/skills is one package containing 22 skills for software development, technical prose, and data visualization. It supports Agent Plugins clients, Claude Code, Codex, OpenCode, and Pi.
 
 ## Structure
 
@@ -23,6 +23,7 @@ The package is CC BY-SA 4.0. Preserve all applicable notices when importing or a
 - Original content: `LICENSE`
 - Material from ed3dai/ed3d-plugins: `LICENSE.ed3d-plugins`
 - Material from obra/superpowers: `LICENSE.superpowers`
+- Material from AminBlg/SimpleEnglish: `LICENSE.SimpleEnglish`
 
 Preserve `skills/visualizing-data/assets/fonts/OFL.txt` for the bundled Inter typeface. Keep the README Credits section current.
 

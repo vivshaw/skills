@@ -13,7 +13,7 @@ vivshaw/skills is a portable suite of Agent Skills for software development. It 
 
 ## Install
 
-vivshaw/skills ships the same `skills/` tree to Agent Plugins clients, Claude Code, Codex, OpenCode, and Pi. All 21 skills are included in one install. It contains no custom agents or lifecycle hooks.
+vivshaw/skills ships the same `skills/` tree to Agent Plugins clients, Claude Code, Codex, OpenCode, and Pi. All 22 skills are included in one install. It contains no custom agents or lifecycle hooks.
 
 ### Agent Plugins
 
@@ -82,4 +82,5 @@ vivshaw/skills is licensed under [CC BY-SA 4.0](LICENSE).
 
 - Material adapted from `obra/superpowers` retains its [MIT license notice](LICENSE.superpowers).
 - Material adapted from `ed3dai/ed3d-plugins` retains its [CC BY-SA 4.0 license notice](LICENSE.ed3d-plugins).
+- Material adapted from `AminBlg/simple-english` retains its [MIT license notice](LICENSE.SimpleEnglish).
 - The bundled Inter typeface is covered by its adjacent [SIL OFL 1.1 license](skills/visualizing-data/assets/fonts/OFL.txt).
