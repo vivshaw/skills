@@ -212,10 +212,10 @@ git checkout <base-branch>
 
 **Worktrees only:** A normal checkout has nothing to release.
 
-**Loam-managed worktrees only:**
+**vivshaw/skills-managed worktrees only:**
 
 - **A host-managed path** belongs to the host. Use its native worktree-exit capability. Don't reach for `git worktree remove`; you would be deleting state the host is still tracking.
-- **`.worktrees/` or `worktrees/`** is Loam's own, from the git fallback in `execute-setting-up-a-working-tree`.
+- **`.worktrees/` or `worktrees/`** is vivshaw/skills's own, from the git fallback in `execute-setting-up-a-working-tree`.
 
 **If all 3 conditions above are true**, remove the worktree:
 
@@ -253,7 +253,7 @@ Detached HEAD has no branch to delete. Named-branch Options 2 and 3 keep the bra
 | Worktree path | Who removes it |
 |---|---|
 | Host-managed path | The host, via its native exit capability. Report and leave if that no-ops |
-| `.worktrees/`, `worktrees/` | Loam, via `git worktree remove` from the main repo root |
+| `.worktrees/`, `worktrees/` | vivshaw/skills, via `git worktree remove` from the main repo root |
 | No worktree | Nothing to do |
 
 ## Common Mistakes

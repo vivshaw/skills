@@ -1,6 +1,6 @@
-# Loam
+# vivshaw/skills
 
-Loam is a portable suite of Agent Skills for software development. It grew from [obra/superpowers](https://github.com/obra/superpowers) and [ed3dai/ed3d-plugins](https://github.com/ed3dai/ed3d-plugins), with an emphasis on lightweight planning, independent review loops, clear prose, and durable project state.
+vivshaw/skills is a portable suite of Agent Skills for software development. It grew from [obra/superpowers](https://github.com/obra/superpowers) and [ed3dai/ed3d-plugins](https://github.com/ed3dai/ed3d-plugins), with an emphasis on lightweight planning, independent review loops, clear prose, and durable project state.
 
 ## Principles
 
@@ -13,7 +13,7 @@ Loam is a portable suite of Agent Skills for software development. It grew from 
 
 ## Install
 
-Loam ships the same `skills/` tree to Agent Plugins clients, Claude Code, Codex, OpenCode, and Pi. It contains no custom agents or lifecycle hooks.
+vivshaw/skills ships the same `skills/` tree to Agent Plugins clients, Claude Code, Codex, OpenCode, and Pi. All 34 skills are included in one install. It contains no custom agents or lifecycle hooks.
 
 ### Agent Plugins
 
@@ -22,15 +22,15 @@ Install this repository with any client that supports the [Agent Plugins](https:
 ### Claude Code
 
 ```text
-/plugin marketplace add rhizomatous/loam
-/plugin install loam@loam
+/plugin marketplace add vivshaw/skills
+/plugin install skills@vivshaw
 ```
 
 ### Codex
 
 ```bash
-codex plugin marketplace add rhizomatous/loam
-codex plugin add loam@loam
+codex plugin marketplace add vivshaw/skills
+codex plugin add skills@vivshaw
 ```
 
 ### OpenCode
@@ -40,7 +40,7 @@ Add the npm package to `opencode.json`:
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugin": ["@vivshaw/loam"]
+  "plugin": ["@vivshaw/skills"]
 }
 ```
 
@@ -48,31 +48,26 @@ Add the npm package to `opencode.json`:
 ### Pi
 
 ```bash
-pi install git:github.com/rhizomatous/loam
+pi install git:github.com/vivshaw/skills
 # or...
-pi install npm:@vivshaw/loam
+pi install npm:@vivshaw/skills
 ```
 
 ## Use
 
-Describe the work normally: “plan this feature,” “implement this project plan,” “debug this failure,” or “review this branch.” The host discovers relevant skills from their descriptions. To get oriented, ask: “How can I use Loam?”
+Describe the work normally: “plan this feature,” “implement this project plan,” “debug this failure,” or “review this branch.” The host discovers relevant skills from their descriptions. To get oriented, ask: “How can I use vivshaw/skills?”
 
-The main workflow is research, plan, implement, review. Planning produces `.loam/projects/<project>/spec.md`, `plan.md`, and isolated issue files.
+The main workflow is research, plan, implement, review. The `.loam/` state directory is retained for compatibility with existing projects. Planning produces `.loam/projects/<project>/spec.md`, `plan.md`, and isolated issue files.
 
 ## Contents
 
 - Workflow: design exploration, PRD writing, project planning, implementation, TDD, independent review, debugging, and branch completion.
 - Research: codebase investigation plus internet and remote-source research.
+- Coding: standards, defensive design, TypeScript, React, Go, Python, Rust, PostgreSQL, testing, comments, and commits.
+- Authoring: skills, agent directives, project context, prompt security, and package maintenance.
+- Communication: technical prose and data visualization, including palette, typography, accessibility, and reference assets.
 
 Every skill and its supporting resources live under `skills/`.
-
-## Expansion Packs
-
-[Loam Meta](https://github.com/rhizomatous/loam-meta) provides the authoring skills for agent directives, Agent Skills, portable packages, marketplaces, and `AGENTS.md` maintenance. It installs independently and is also listed in Loam's Claude Code and Codex marketplaces.
-
-[Loam Code](https://github.com/rhizomatous/loam-code) provides coding standards and language-specific guidance for TypeScript, React, Go, Python, Rust, PostgreSQL, testing, comments, commits, and defensive design. Install it alongside Loam to retain the former bundled coding guidance; it is also listed in Loam's Claude Code and Codex marketplaces.
-
-[Loam Research](https://github.com/rhizomatous/loam-research) provides technical-writing and data-visualization guidance, including the house palette, accessibility rules, validation scripts, and reference assets. It installs independently and is also listed in Loam's Claude Code and Codex marketplaces.
 
 ## The `.loam` directory
 
@@ -82,13 +77,10 @@ This directory contains all the planning materials your agent writes. It's up to
 
 See [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
-## Remix Loam
-
-Tune the suite to your own workflow: swap its PRD format, issue tracker, coding standards, review policy, or language guidance. Install Loam Meta when changing skills, agent directives, or package adapters.
-
 ## Credits
 
-Loam is licensed under [CC BY-SA 4.0](LICENSE).
+vivshaw/skills is licensed under [CC BY-SA 4.0](LICENSE).
 
 - Material adapted from `obra/superpowers` retains its [MIT license notice](LICENSE.superpowers).
 - Material adapted from `ed3dai/ed3d-plugins` retains its [CC BY-SA 4.0 license notice](LICENSE.ed3d-plugins).
+- The bundled Inter typeface is covered by its adjacent [SIL OFL 1.1 license](skills/visualizing-data/assets/fonts/OFL.txt).

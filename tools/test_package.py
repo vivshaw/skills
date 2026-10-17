@@ -48,7 +48,7 @@ def frontmatter(path: pathlib.Path) -> dict[str, str]:
 
 def test_canonical_skill_inventory() -> None:
     skill_files = sorted(SKILLS.glob("*/SKILL.md"))
-    assert len(skill_files) == 13
+    assert len(skill_files) == 34
 
     names = []
     for skill_file in skill_files:
@@ -67,7 +67,7 @@ def test_release_versions_are_synchronized() -> None:
     package = load_json("package.json")
     version = package["version"]
     marketplace = load_json(".claude-plugin/marketplace.json")
-    local_plugin = next(plugin for plugin in marketplace["plugins"] if plugin["name"] == "loam")
+    local_plugin = next(plugin for plugin in marketplace["plugins"] if plugin["name"] == "skills")
 
     assert load_json("plugin.json")["version"] == version
     assert load_json(".claude-plugin/plugin.json")["version"] == version
@@ -85,28 +85,22 @@ def test_package_identity_is_synchronized() -> None:
     marketplace = load_json(".claude-plugin/marketplace.json")
     codex_marketplace = load_json(".agents/plugins/marketplace.json")
 
-    assert package["name"] == "@vivshaw/loam"
-    assert portable_plugin["name"] == "loam"
-    assert claude_plugin["name"] == "loam"
-    assert codex_plugin["name"] == "loam"
-    assert marketplace["name"] == "loam"
-    assert codex_marketplace["name"] == "loam"
+    assert package["name"] == "@vivshaw/skills"
+    assert portable_plugin["name"] == "skills"
+    assert claude_plugin["name"] == "skills"
+    assert codex_plugin["name"] == "skills"
+    assert marketplace["name"] == "vivshaw"
+    assert codex_marketplace["name"] == "vivshaw"
     assert {plugin["name"] for plugin in marketplace["plugins"]} == {
-        "loam",
-        "loam-code",
-        "loam-meta",
-        "loam-research",
+        "skills",
     }
     assert {plugin["name"] for plugin in codex_marketplace["plugins"]} == {
-        "loam",
-        "loam-code",
-        "loam-meta",
-        "loam-research",
+        "skills",
     }
-    assert marketplace["renames"]["gro"] == "loam"
-    assert marketplace["renames"]["meta"] == "loam-meta"
-    assert marketplace["renames"]["style"] == "loam-code"
-    assert marketplace["renames"]["research"] == "loam-research"
+    assert marketplace["renames"]["gro"] == "skills"
+    assert marketplace["renames"]["meta"] == "skills"
+    assert marketplace["renames"]["style"] == "skills"
+    assert marketplace["renames"]["research"] == "skills"
 
 
 def test_portable_plugin_manifest() -> None:
@@ -114,7 +108,7 @@ def test_portable_plugin_manifest() -> None:
 
     assert plugin["$schema"] == AGENT_PLUGIN_SCHEMA
     assert plugin.keys() == AGENT_PLUGIN_KEYS
-    assert plugin["repository"] == "https://github.com/rhizomatous/loam"
+    assert plugin["repository"] == "https://github.com/vivshaw/skills"
 
 
 def test_pi_package_registration() -> None:
@@ -153,4 +147,6 @@ def test_distribution_shape_and_licenses() -> None:
         "prose-writing-for-a-technical-audience",
         "visualizing-data",
     }
-    assert not extracted & {path.parent.name for path in SKILLS.glob("*/SKILL.md")}
+    assert extracted <= {path.parent.name for path in SKILLS.glob("*/SKILL.md")}
+    assert (SKILLS / "visualizing-data/assets/fonts/OFL.txt").is_file()
+    assert (ROOT / "tools/visualizing-data/build_swatches.py").is_file()

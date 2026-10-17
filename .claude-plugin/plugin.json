@@ -1,11 +1,11 @@
 {
-  "name": "loam",
+  "name": "skills",
   "version": "7.0.0",
-  "description": "Portable workflow skills for research, planning, implementation, debugging, and review",
+  "description": "Portable skills for software development, agent authoring, technical writing, and data visualization",
   "author": {
     "name": "vivshaw"
   },
-  "homepage": "https://github.com/rhizomatous/loam",
-  "repository": "https://github.com/rhizomatous/loam",
+  "homepage": "https://github.com/vivshaw/skills",
+  "repository": "https://github.com/vivshaw/skills",
   "license": "CC-BY-SA-4.0"
 }

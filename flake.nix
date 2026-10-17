@@ -1,6 +1,6 @@
 {
   # Python toolchain for skill resources and repository tools.
-  description = "python toolchain for loam";
+  description = "python toolchain for vivshaw/skills";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";

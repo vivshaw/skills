@@ -1,7 +1,7 @@
 {
-  "name": "@vivshaw/loam",
+  "name": "@vivshaw/skills",
   "version": "7.0.0",
-  "description": "Portable workflow skills for coding agents",
+  "description": "Portable skills for software development, agent authoring, technical writing, and data visualization",
   "type": "module",
   "exports": "./opencode.js",
   "publishConfig": {
@@ -27,9 +27,9 @@
   "license": "CC-BY-SA-4.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rhizomatous/loam.git"
+    "url": "git+https://github.com/vivshaw/skills.git"
   },
-  "homepage": "https://github.com/rhizomatous/loam#readme",
+  "homepage": "https://github.com/vivshaw/skills#readme",
   "pi": {
     "skills": [
       "./skills"

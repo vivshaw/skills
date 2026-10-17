@@ -1,53 +1,30 @@
 {
-  "name": "loam",
+  "name": "vivshaw",
   "owner": {
     "name": "vivshaw"
   },
   "metadata": {
-    "description": "Loam, vivshaw's portable workflow skill suite",
+    "description": "vivshaw's portable skill suite",
     "version": "7.0.0"
   },
   "renames": {
-    "core": "loam",
-    "extra": "loam",
-    "gro": "loam",
-    "meta": "loam-meta",
-    "research": "loam-research",
-    "style": "loam-code"
+    "core": "skills",
+    "extra": "skills",
+    "gro": "skills",
+    "meta": "skills",
+    "research": "skills",
+    "style": "skills",
+    "loam-code": "skills",
+    "loam-meta": "skills",
+    "loam-research": "skills",
+    "loam": "skills"
   },
   "plugins": [
     {
-      "name": "loam",
+      "name": "skills",
       "source": "./",
-      "description": "Portable workflow skills for research, planning, implementation, debugging, and review",
+      "description": "Portable skills for software development, agent authoring, technical writing, and data visualization",
       "version": "7.0.0"
-    },
-    {
-      "name": "loam-meta",
-      "source": {
-        "source": "github",
-        "repo": "rhizomatous/loam-meta"
-      },
-      "description": "Portable skills for authoring and maintaining agent skills, directives, packages, and project context",
-      "version": "1.0.0"
-    },
-    {
-      "name": "loam-code",
-      "source": {
-        "source": "github",
-        "repo": "rhizomatous/loam-code"
-      },
-      "description": "Portable coding standards and language-specific patterns for coding agents",
-      "version": "1.0.0"
-    },
-    {
-      "name": "loam-research",
-      "source": {
-        "source": "github",
-        "repo": "rhizomatous/loam-research"
-      },
-      "description": "Portable technical writing and data-visualization skills for coding agents",
-      "version": "1.0.0"
     }
   ]
 }

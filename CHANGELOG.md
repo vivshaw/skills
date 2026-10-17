@@ -8,7 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- **repo:** Moved the canonical repository and plugin marketplace to `rhizomatous/loam`.
+- **repo:** BREAKING: Renamed the repository and package to `vivshaw/skills`, with `skills@vivshaw` for Claude Code and Codex and `@vivshaw/skills` for npm.
+- **repo:** BREAKING: Consolidated the Claude Code and Codex marketplaces to one `skills@vivshaw` package.
 
 ## [7.0.0] - 2026-09-06
 

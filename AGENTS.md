@@ -1,10 +1,10 @@
 # AGENTS.md
 
-Working guide for `loam`, viv shaw's portable Agent Skills package.
+Working guide for `vivshaw/skills`, viv shaw's portable Agent Skills package.
 
 ## What This Repo Is
 
-Loam is a package containing 13 skills for research, planning, implementation, debugging, and review. It's compatible with Agent Plugins clients, Claude Code, Codex, OpenCode, and Pi. Authoring and project-context skills live in Loam Meta; coding guidance lives in Loam Code; technical prose and data visualization live in Loam Research.
+vivshaw/skills is one package containing 34 skills for software development, agent authoring, project context, technical prose, and data visualization. It supports Agent Plugins clients, Claude Code, Codex, OpenCode, and Pi.
 
 ## Structure
 
@@ -24,11 +24,13 @@ The package is CC BY-SA 4.0. Preserve all applicable notices when importing or a
 - Material from ed3dai/ed3d-plugins: `LICENSE.ed3d-plugins`
 - Material from obra/superpowers: `LICENSE.superpowers`
 
-Keep the README Credits section current.
+Preserve `skills/visualizing-data/assets/fonts/OFL.txt` for the bundled Inter typeface. Keep the README Credits section current.
+
+Use Playwright's isolated browser for visualization checks. Never launch an installed browser binary directly; on macOS it can hand commands to the user's live session.
 
 ## Required Tooling
 
-Use Loam with its Loam Meta, Loam Code, and Loam Research expansion packs to develop Loam. Loam Meta provides authoring and packaging skills; Loam Code provides coding guidance; Loam Research owns technical prose and visualization assets.
+Use the bundled `writing-skills`, `testing-skills-with-subagents`, `writing-agent-directives`, and `managing-a-skills-package` guidance to develop vivshaw/skills.
 
 The Python toolchain supports repository checks. See `docs/CONTRIBUTING.md`.
 

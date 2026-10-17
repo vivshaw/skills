@@ -1,11 +1,11 @@
 ---
-name: using-loam
-description: Use when beginning work with Loam or when the user asks what Loam is, how it works, or which workflow to use.
+name: using-vivshaw-skills
+description: Use when beginning work with vivshaw/skills or when the user asks what vivshaw/skills is, how it works, or which workflow to use.
 ---
 
-# Using Loam
+# Using vivshaw/skills
 
-Loam is a portable suite of workflow skills. Skills carry process knowledge that cannot be inferred from the current codebase, so check the host's available skills before acting or asking a clarifying question.
+vivshaw/skills is a portable suite of workflow skills. Skills carry process knowledge that cannot be inferred from the current codebase, so check the host's available skills before acting or asking a clarifying question.
 
 ## Skill Selection
 
@@ -24,11 +24,11 @@ Examples:
 - Bug investigation: use `explore-systematic-debugging`.
 - Completion claim: use `critique-verifying-completion`.
 
-Loam Code supplies coding, language, testing, comment, and commit guidance. Loam Meta supplies skill-authoring, directive, packaging, and project-context guidance. Loam Research supplies technical-writing and data-visualization guidance. The expansion packs install independently; load their skills when present.
+vivshaw/skills also includes coding, language, testing, comment, commit, skill-authoring, directive, packaging, project-context, technical-writing, and data-visualization guidance. Load the relevant skills from the same installation.
 
 ## Delegation
 
-Loam names subagent capabilities rather than host-specific agent types. Honor the user's requested agent or model; otherwise choose the closest native subagent by capability. Prefer faster or cheaper tiers for bounded work and stronger reasoning for ambiguous design, adversarial review, or repeated failure.
+vivshaw/skills names subagent capabilities rather than host-specific agent types. Honor the user's requested agent or model; otherwise choose the closest native subagent by capability. Prefer faster or cheaper tiers for bounded work and stronger reasoning for ambiguous design, adversarial review, or repeated failure.
 
 Every dispatch must state the task, boundaries, inputs, expected output, whether edits are allowed, and which prompts or skills to follow. If the host has no subagents, perform the work directly while preserving the same boundaries.
 
@@ -36,11 +36,11 @@ Every dispatch must state the task, boundaries, inputs, expected output, whether
 
 Briefly state which skill is guiding substantial work and why. Do not turn routine skill selection into ceremony.
 
-## Answering Questions About Loam
+## Answering Questions About vivshaw/skills
 
 Keep the answer under 200 words:
 
-1. Loam is an opinionated collection of portable workflow skills for planning, implementation, debugging, and review, with separately installed Code, Meta, and Research expansion packs.
+1. vivshaw/skills is an opinionated collection of portable workflow skills for planning, implementation, debugging, and review, with bundled coding, authoring, technical-writing, and visualization guidance.
 2. Skills are discovered by the host and loaded when their descriptions match the work; users rarely need to invoke one manually.
 3. The main workflow is research, plan, implement, review. It produces a short spec, a milestone plan, isolated implementation tasks, and review loops that continue until clean.
 
