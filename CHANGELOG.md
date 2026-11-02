@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Removed
 
+- **skills:** BREAKING: Set aside all skills except `visualizing-data` for revision and consolidation.
+
 - **skills:** BREAKING: Removed `prose-writing-for-a-technical-audience`; use `simple-english` instead.
 
 - **skills:** BREAKING: Removed many meta and coding skills that are no longer useful with current gen agents.

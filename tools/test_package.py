@@ -48,7 +48,7 @@ def frontmatter(path: pathlib.Path) -> dict[str, str]:
 
 def test_canonical_skill_inventory() -> None:
     skill_files = sorted(SKILLS.glob("*/SKILL.md"))
-    assert len(skill_files) == 21
+    assert [path.parent.name for path in skill_files] == ["visualizing-data"]
 
     names = []
     for skill_file in skill_files:
@@ -130,16 +130,5 @@ def test_distribution_shape_and_licenses() -> None:
     ):
         assert (ROOT / license_file).is_file()
         assert license_file in load_json("package.json")["files"]
-    bundled = {
-        "coding-effectively",
-        "defense-in-depth",
-        "programming-in-react",
-        "writing-comments",
-        "writing-git-commits",
-        "writing-good-tests",
-        "simple-english",
-        "visualizing-data",
-    }
-    assert bundled <= {path.parent.name for path in SKILLS.glob("*/SKILL.md")}
     assert (SKILLS / "visualizing-data/assets/fonts/OFL.txt").is_file()
     assert (ROOT / "tools/visualizing-data/build_swatches.py").is_file()

@@ -1,7 +1,7 @@
 {
   "name": "skills",
   "version": "7.0.0",
-  "description": "Portable skills for software development, technical writing, and data visualization",
+  "description": "Portable skill for data visualization",
   "author": {
     "name": "vivshaw"
   },

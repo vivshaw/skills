@@ -1,19 +1,10 @@
 # vivshaw/skills
 
-vivshaw/skills is a portable suite of Agent Skills for software development. It grew from [obra/superpowers](https://github.com/obra/superpowers) and [ed3dai/ed3d-plugins](https://github.com/ed3dai/ed3d-plugins), with an emphasis on lightweight planning, independent review loops, clear prose, and durable project state.
-
-## Principles
-
-- Prefer simplicity, directness, and concision.
-- Use strict typechecking, linting, formatting, and tests to rule out errors.
-- Start projects with questions and write short, verifiable requirements.
-- Keep project plans lightweight and use one durable progress record.
-- Delegate bounded implementation and research to fresh native subagents when available.
-- Have a different context review work than the one that wrote it.
+vivshaw/skills is a portable Agent Skills package for data visualization. The other skills are temporarily set aside for revision and consolidation.
 
 ## Install
 
-vivshaw/skills ships the same `skills/` tree to Agent Plugins clients, Claude Code, Codex, OpenCode, and Pi. All 21 skills are included in one install. It contains no custom agents or lifecycle hooks.
+vivshaw/skills ships the same `skills/` tree to Agent Plugins clients, Claude Code, Codex, OpenCode, and Pi. The package currently includes only `visualizing-data`. It contains no custom agents or lifecycle hooks.
 
 ### Agent Plugins
 
@@ -55,22 +46,13 @@ pi install npm:@vivshaw/skills
 
 ## Use
 
-Describe the work normally: “plan this feature,” “implement this project plan,” “debug this failure,” or “review this branch.” The host discovers relevant skills from their descriptions. To get oriented, ask: “How can I use vivshaw/skills?”
-
-The main workflow is research, plan, implement, review. The `.loam/` state directory is retained for compatibility with existing projects. Planning produces `.loam/projects/<project>/spec.md`, `plan.md`, and isolated issue files.
+Describe the visualization you need, or ask the host to use `visualizing-data`. The host discovers the skill from its description.
 
 ## Contents
 
-- Workflow: design exploration, PRD writing, project planning, implementation, TDD, independent review, debugging, and branch completion.
-- Research: codebase investigation plus internet and remote-source research.
-- Coding: standards, defensive design, React, testing, comments, and commits.
-- Communication: [simple-english](skills/simple-english/SKILL.md) for technical prose, plain-English rewrites, and requested STE reviews; data visualization with palette, typography, accessibility, and reference assets.
+- [visualizing-data](skills/visualizing-data/SKILL.md): data visualization with palette, typography, accessibility, and reference assets.
 
-Every skill and its supporting resources live under `skills/`.
-
-## The `.loam` directory
-
-This directory contains all the planning materials your agent writes. It's up to you whether to commit it to git or ignore it. Personally, I would recommend ignoring it. I think the types of written material that make good project guidance for an agent are very different from the types of written material that makes good durable documentation.
+The skill and its supporting resources live under `skills/`.
 
 ## Development
 
@@ -80,7 +62,7 @@ See [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
 vivshaw/skills is licensed under [CC BY-SA 4.0](LICENSE).
 
-- Material adapted from `obra/superpowers` retains its [MIT license notice](LICENSE.superpowers).
-- Material adapted from `ed3dai/ed3d-plugins` retains its [CC BY-SA 4.0 license notice](LICENSE.ed3d-plugins).
-- `simple-english` consolidates and adapts [AminBlg/SimpleEnglish](https://github.com/AminBlg/SimpleEnglish) and our former technical-prose skill under CC BY-SA 4.0. The upstream [MIT license notice](LICENSE.SimpleEnglish) and [ed3d-plugins attribution](LICENSE.ed3d-plugins) are preserved.
+- Earlier skills adapted from `obra/superpowers` retains its [MIT license notice](LICENSE.superpowers).
+- Earlier skills adapted from `ed3dai/ed3d-plugins` retains its [CC BY-SA 4.0 license notice](LICENSE.ed3d-plugins).
+- The archived `simple-english` skill consolidates and adapts [AminBlg/SimpleEnglish](https://github.com/AminBlg/SimpleEnglish) and our former technical-prose skill under CC BY-SA 4.0. The upstream [MIT license notice](LICENSE.SimpleEnglish) and [ed3d-plugins attribution](LICENSE.ed3d-plugins) are preserved.
 - The bundled Inter typeface is covered by its adjacent [SIL OFL 1.1 license](skills/visualizing-data/assets/fonts/OFL.txt).

@@ -2,7 +2,7 @@
 
 vivshaw/skills has one canonical `skills/` tree and thin package metadata for Agent Plugins clients, Claude Code, Codex, OpenCode, and Pi.
 
-Use the bundled coding, testing, and visualization skills to develop the suite.
+The package currently includes only `visualizing-data`; the other skills are set aside for revision and consolidation.
 
 ## Prerequisites
 

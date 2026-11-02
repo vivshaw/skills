@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "skills",
   "version": "7.0.0",
-  "description": "Portable skills for software development, technical writing, and data visualization",
+  "description": "Portable skill for data visualization",
   "author": {
     "name": "viv shaw",
     "url": "https://github.com/vivshaw"
@@ -11,8 +11,7 @@
   "repository": "https://github.com/vivshaw/skills",
   "license": "CC-BY-SA-4.0",
   "keywords": [
-    "software-development",
-    "workflow",
+    "data-visualization",
     "agent-skills"
   ]
 }
