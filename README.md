@@ -13,7 +13,7 @@ vivshaw/skills is a portable suite of Agent Skills for software development. It 
 
 ## Install
 
-vivshaw/skills ships the same `skills/` tree to Agent Plugins clients, Claude Code, Codex, OpenCode, and Pi. All 22 skills are included in one install. It contains no custom agents or lifecycle hooks.
+vivshaw/skills ships the same `skills/` tree to Agent Plugins clients, Claude Code, Codex, OpenCode, and Pi. All 21 skills are included in one install. It contains no custom agents or lifecycle hooks.
 
 ### Agent Plugins
 
@@ -64,7 +64,7 @@ The main workflow is research, plan, implement, review. The `.loam/` state direc
 - Workflow: design exploration, PRD writing, project planning, implementation, TDD, independent review, debugging, and branch completion.
 - Research: codebase investigation plus internet and remote-source research.
 - Coding: standards, defensive design, React, testing, comments, and commits.
-- Communication: technical prose and data visualization, including palette, typography, accessibility, and reference assets.
+- Communication: [simple-english](skills/simple-english/SKILL.md) for technical prose, plain-English rewrites, and requested STE reviews; data visualization with palette, typography, accessibility, and reference assets.
 
 Every skill and its supporting resources live under `skills/`.
 
@@ -82,5 +82,5 @@ vivshaw/skills is licensed under [CC BY-SA 4.0](LICENSE).
 
 - Material adapted from `obra/superpowers` retains its [MIT license notice](LICENSE.superpowers).
 - Material adapted from `ed3dai/ed3d-plugins` retains its [CC BY-SA 4.0 license notice](LICENSE.ed3d-plugins).
-- Material adapted from `AminBlg/simple-english` retains its [MIT license notice](LICENSE.SimpleEnglish).
+- `simple-english` consolidates and adapts [AminBlg/SimpleEnglish](https://github.com/AminBlg/SimpleEnglish) and our former technical-prose skill under CC BY-SA 4.0. The upstream [MIT license notice](LICENSE.SimpleEnglish) and [ed3d-plugins attribution](LICENSE.ed3d-plugins) are preserved.
 - The bundled Inter typeface is covered by its adjacent [SIL OFL 1.1 license](skills/visualizing-data/assets/fonts/OFL.txt).

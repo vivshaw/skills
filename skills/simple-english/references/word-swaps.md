@@ -1,6 +1,6 @@
 # Slop-to-simple substitutions
 
-This table is ours, not the ASD dictionary. It maps the words AI-generated docs overuse to plain replacements. If the word carries no fact, delete it instead of replacing it.
+This is a table of words that AI-generated text overuse, and plain replacements. Words that add no meaning should be deleted instead of replaced.
 
 | Slop | Write instead |
 |---|---|

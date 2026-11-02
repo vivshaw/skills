@@ -4,7 +4,7 @@ Working guide for `vivshaw/skills`, viv shaw's portable Agent Skills package.
 
 ## What This Repo Is
 
-vivshaw/skills is one package containing 22 skills for software development, technical prose, and data visualization. It supports Agent Plugins clients, Claude Code, Codex, OpenCode, and Pi.
+vivshaw/skills is one package containing 21 skills for software development, technical prose, and data visualization. It supports Agent Plugins clients, Claude Code, Codex, OpenCode, and Pi.
 
 ## Structure
 

@@ -8,9 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Removed
 
+- **skills:** BREAKING: Removed `prose-writing-for-a-technical-audience`; use `simple-english` instead.
+
 - **skills:** BREAKING: Removed many meta and coding skills that are no longer useful with current gen agents.
 
 ### Changed
+
+- **skills:** Consolidated technical-prose guidance into `simple-english`, with audience-aware Plain mode, explicit Strict STE mode, and meaning-preserving review rules.
 
 - **repo:** BREAKING: Renamed the repository and package to `vivshaw/skills`, with `skills@vivshaw` for Claude Code and Codex and `@vivshaw/skills` for npm.
 - **repo:** BREAKING: Consolidated the Claude Code and Codex marketplaces to one `skills@vivshaw` package.

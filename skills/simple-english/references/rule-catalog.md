@@ -1,8 +1,8 @@
 # Rule catalog: ASD-STE100 Issue 9 for software text
 
-Read this file for CHECK mode, for Strict mode, or when a rule number is in question. The core skill in `SKILL.md` names the rules that move output the most. This file holds the whole catalog.
+Read this adapted catalog for a requested STE review or Strict-mode draft. It does not govern Plain mode. SKILL.md defines the scope and meaning-preservation rules for both modes. Verify rule wording against the official standard when exact compliance matters.
 
-53 rules in 9 sections, paraphrased from ASD-STE100 Issue 9 with software examples. Rules marked (S) are Strict mode only (see `references/strict-vocabulary.md`). The official wording is in the free standard at asd-ste100.org.
+53 rules in 9 sections, paraphrased from ASD-STE100 Issue 9 with software examples. Rules marked (S) require dictionary checks (see `strict-vocabulary.md`); the rest are also STE guidance, not mandatory Plain-mode rules. The official wording is in the free standard at asd-ste100.org.
 
 ### Section 1: Words (Rules 1.1-1.14)
 
@@ -19,7 +19,7 @@ Read this file for CHECK mode, for Strict mode, or when a rule number is in ques
 | 1.13 | Do not use technical verbs as nouns. |
 | 1.14 | Use American English spelling. |
 
-In Plain mode, rules 1.5, 1.8, and 1.12 make your domain vocabulary legal.
+Rules 1.5, 1.8, and 1.12 allow technical vocabulary within STE.
 
 Before: You can webhook the event, then do a deploy.
 After: Send the event to the webhook. Then deploy the service.
@@ -45,10 +45,10 @@ After: the timeout value for the connection pool
 | 3.3 | Use the past participle only as an adjective ("the cached response"). |
 | 3.4 | No auxiliary verbs for complex constructions. No present perfect, no "is to be installed". |
 | 3.5 | Use an "-ing" form only as a technical noun or inside one ("logging", "the mounting bracket"), never as a verb. |
-| 3.6 | Active voice. In descriptive text, passive is legal only when the agent is unknown. To repair an agentless passive, use "you" (the reader) or "we" (your company): "Indexes are not used on this table" → "We do not use indexes on this table." |
+| 3.6 | Active voice. In descriptive text, passive is legal only when the agent is unknown. Name the actor only when the source establishes it. Do not replace an unknown actor with "you" or "we" merely to force active voice. |
 | 3.7 | Describe an action with a verb, not a noun ("compress the file", not "perform compression of the file"). |
 
-Approved modals: can, will, must. Banned: should, would, may, might, could. The modal ladder at the end of this file gives the replacement for each banned modal.
+Approved modals: can, will, must. Banned: should, would, may, might, could. See “Preserve modality when adapting to STE” below before changing these words.
 
 ### Section 4: Sentences (Rules 4.1-4.5)
 
@@ -114,7 +114,7 @@ After: CAUTION: Do not use the `--force` flag against production. The flag delet
 
 Rule 8.6 matters for software text: `sqlpipe run --config sqlpipe.yaml` in backticks counts as one word.
 
-Dashes (a rule of this skill, not of the standard): an em-dash (`—`) splices two statements and hides the logic between them. Name the relation ("because", "but", "for example") or write two sentences. A spaced or double hyphen between statements is the same dash. A range (`5–10`), a list marker, and a flag (`--force`) are not.
+Local style preference: when a dash hides the relation between statements, name the relation or split the sentence. This is not a numbered STE requirement.
 
 ### Section 9: Writing practices (Rules 9.1-9.4, GR-1 to GR-8)
 
@@ -127,38 +127,21 @@ Dashes (a rule of this skill, not of the standard): an em-dash (`—`) splices t
 
 General recommendations: keep "that" (GR-1), primary verb first and the tool after "with" (GR-2: "Fetch the URL with curl"), clear pronoun referents (GR-3), "this + noun" (GR-4), inclusive language (GR-7). GR-6: "e.g." → "for example", "i.e." → "that is", delete "etc." and name the items.
 
-### The modal ladder
+### Preserve modality when adapting to STE
 
-| You wrote | Write instead |
-|---|---|
-| should (requirement) | must |
-| should (recommendation) | Delete it, or state it as fact: "X is better because Y." |
-| should (inverted conditional: "should a failure occur") | if: "If a failure occurs" |
-| may / might / could (possibility) | can |
-| may (permission) | can |
-| would (hypothetical) | can, or restructure: "If X occurs, Y occurs." |
+Do not mechanically replace a recommendation with a requirement, uncertainty with capability, or a hypothetical outcome with a fact. Restructure only when the meaning remains intact. If the available evidence does not support a compliant paraphrase, flag it for review against the official standard.
 
-## Signs of AI Writing
+## Editorial checks outside the standard
 
-AI text drifts in known directions (Wikipedia "Signs of AI writing"). The rules above remove some already. Guard against the rest by direction, in documents and replies alike:
+These are local editing suggestions, not numbered STE rules. Use the audience and formatting guidance in SKILL.md. Remove inflated claims, vague attribution, repetitive summaries, and decorative formatting when they obscure the content. Preserve useful structure and supported claims. Do not apply these checks to unrelated replies.
 
-- Inflated significance: no "vital", "crucial", "a testament". State the fact.
-- Negative parallelism: no "not just X, it is Y".
-- Rule of three: no decorative triplets.
-- Vague attribution: no "studies show". Name the source, or drop the claim.
-- False ranges: no "ranging from X to Y" without real limits.
-- Restating summaries: no "in conclusion" paragraphs.
-- Editorializing asides: no "it is important to note".
-- Collaborative leftovers: no "I hope this helps", no "Let me know".
-- Formatting habits: no bold as decoration, no bold lead-ins, no emoji as structure, no heading for two sentences.
-
-For the specific overused words, `references/word-swaps.md` maps each one to a plain replacement. If a word carries no fact, delete it instead.
+For word-choice candidates, see `word-swaps.md`. If a word carries no fact, delete it instead of substituting another empty phrase.
 
 ## Word Choice
 
 One word, one meaning, one part of speech, for the whole document (Rules 1.11, 9.4).
 
-- The settings file is `configuration`, never config, settings, or options in the same document.
-- The verify concept is `make sure that`, never check, verify, confirm, validate, or ensure as verbs. Strict mode routes the rest with `references/strict-vocabulary.md`.
+- Use a consistent name for the same concept, preserving actual interface names. Do not merge distinct settings, options, and configuration concepts.
+- For Strict vocabulary choices, consult `strict-vocabulary.md`. Preserve distinctions between operations such as verification and validation.
 - Common swaps: however → but, therefore → as a result, since (= because) → because, perform → do, avoid → prevent, repeat → do again, acceptable → permitted, now → delete it.
 
