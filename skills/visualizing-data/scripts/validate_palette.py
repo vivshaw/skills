@@ -1,26 +1,23 @@
 #!/usr/bin/env python3
 """Check a chart palette against the measurable rules in `visualizing-data`.
 
-Colour safety is not just taste, it is arithmetic. This script does the math so nobody
-has to squint at swatches and decide whether two hues "look different enough".
-
 Two modes:
 
-  categorical (default)  identity colours (one hue per series)
+  categorical (default)  one colour per category or series
     - lightness band     OKLCH L inside the band for the render mode
     - chroma floor       OKLCH C at or above the floor, so a hue is not near-grey
     - CVD separation     OKLab dE (x100) under simulated protanopia/deuteranopia
     - plain-sight gap    the same dE under unsimulated vision
-    - surface contrast   WCAG ratio of each mark against the chart surface
+    - background contrast  WCAG ratio of each mark against the chart background
 
-  ramp (--ramp)          magnitude colours (one hue, light to dark)
+  ramp (--ramp)          sequential or ordinal colours (one hue)
     - monotone lightness, visible step gaps, and a hue that does not wander
     - add --ordinal for discrete ordered marks (funnel stages, tiers, buckets),
       which requires the low end to remain distinguishable from the background.
 
 Usage:
   python3 validate_palette.py "#6d3fa8,#0f7d78,..." --mode light
-  python3 validate_palette.py "#6d3fa8,..." --mode dark --surface "#141317"
+  python3 validate_palette.py "#6d3fa8,..." --mode dark --chart-background "#141317"
   python3 validate_palette.py "#6d3fa8,..." --pairs all      # scatter/bubble/map
   python3 validate_palette.py "#efe6fa,...,#2a1046" --ramp    # heat scale
   python3 validate_palette.py "#c2a2f3,...,#5a2391" --ordinal # ordered marks
@@ -29,8 +26,8 @@ Exits 0 when nothing hard-fails, 1 otherwise.
 Two checks can give a warning without failing, because each is legal with a
 documented mitigation:
   - CVD dE in the 6-8 band, legal only alongside a second encoding channel
-    (direct labels, surface gaps, texture)
-  - sub-3:1 surface contrast, legal only alongside visible labels or a table view
+    (direct labels, gaps between marks, texture)
+  - sub-3:1 chart background contrast, legal only alongside visible labels or a table view
 """
 
 from __future__ import annotations
@@ -41,25 +38,25 @@ import re
 import sys
 
 # --- thresholds -------------------------------------------------------------
-# OKLCH lightness bands. Dark surfaces need a narrower, brighter band: a mark
+# OKLCH lightness bands. Dark chart backgrounds need a narrower, brighter band: a mark
 # that is legible on white disappears on near-black.
 LIGHTNESS_BAND = {"light": (0.42, 0.76), "dark": (0.50, 0.80)}
 
-# Below this OKLCH chroma a hue stops carrying identity and reads as grey.
+# Below this OKLCH chroma a hue loses its distinct identity and reads as grey.
 CHROMA_FLOOR = 0.06
 
 # dE throughout is Euclidean distance in OKLab, x100.
 CVD_TARGET = 8.0  # aim for this between colours that can touch
 CVD_FLOOR = 6.0  # below target but legal *with* a second encoding channel
 PLAIN_SIGHT_FLOOR = 15.0  # distinguishable under ordinary colour vision
-CONTRAST_FLOOR = 3.0  # WCAG non-text contrast against the chart surface
+CONTRAST_FLOOR = 3.0  # WCAG non-text contrast against the chart background
 
 # Ramp thresholds.
 RAMP_MIN_STEP = 0.05  # min OKLCH dL between neighbouring steps
-RAMP_PALE_END_FLOOR = 2.0  # WCAG contrast of the step closest to the surface
+RAMP_PALE_END_FLOOR = 2.0  # WCAG contrast of the step closest to the chart background
 RAMP_HUE_DRIFT = 45.0  # max OKLCH hue spread across the ramp, in degrees
 
-DEFAULT_SURFACE = {"light": "#fbfaf9", "dark": "#141317"}
+DEFAULT_CHART_BACKGROUND = {"light": "#fbfaf9", "dark": "#141317"}
 
 # Machado, Oliveira & Fernandes (2009), severity 1.0, applied in linear RGB.
 CVD_MATRIX = {
@@ -84,7 +81,7 @@ HEX_RE = re.compile(r"\A#?[0-9a-fA-F]{6}\Z")
 
 # Callers paste hex lists out of rendered tables and markdown, which can drag along
 # non-breaking spaces and friends. Strip the whole Unicode space family.
-_SPACE = " \t\n\v\f\r                 　"
+_SPACE = " \t\n\v\f\r               　"
 
 
 # --- colour maths -----------------------------------------------------------
@@ -152,19 +149,15 @@ Check = tuple[str, str, str]
 
 
 def pair_indices(count: int, pairs: str) -> list[tuple[int, int]]:
-    """Which slot pairs can end up touching, given the chart form.
-
-    Stacks, grouped bars and line charts only ever put *neighbouring* slots side
-    by side, because slots are handed out in order and never skipped. Scatter,
-    bubble, choropleth and small multiples can land any two marks together, so
-    they need every pair checked.
-    """
+    """Check adjacent categorical colours by default or every pair for freely placed marks."""
     if pairs == "all":
         return [(i, j) for i in range(count) for j in range(i + 1, count)]
     return [(i, i + 1) for i in range(count - 1)]
 
 
-def check_categorical(palette: list[str], mode: str, surface: str, pairs: str) -> list[Check]:
+def check_categorical(
+    palette: list[str], mode: str, chart_background: str, pairs: str
+) -> list[Check]:
     low, high = LIGHTNESS_BAND[mode]
     checks: list[Check] = []
 
@@ -241,13 +234,13 @@ def check_categorical(palette: list[str], mode: str, surface: str, pairs: str) -
         )
 
     dim = [
-        (c, round(contrast(c, surface), 2))
+        (c, round(contrast(c, chart_background), 2))
         for c in palette
-        if contrast(c, surface) < CONTRAST_FLOOR
+        if contrast(c, chart_background) < CONTRAST_FLOOR
     ]
     checks.append(
         (
-            "Surface contrast",
+            "Chart background contrast",
             "pass" if not dim else "warn",
             f"all {len(palette)} at or above {CONTRAST_FLOOR:g}:1"
             if not dim
@@ -261,12 +254,12 @@ def check_categorical(palette: list[str], mode: str, surface: str, pairs: str) -
     return checks
 
 
-def check_ramp(palette: list[str], mode: str, surface: str, ordinal: bool) -> list[Check]:
+def check_ramp(palette: list[str], mode: str, chart_background: str, ordinal: bool) -> list[Check]:
     """A magnitude ramp is judged as a ramp, not as a set of identities. A ramp is
     *supposed* to span the lightness band and to place its steps close together.
 
     The pale end is judged differently by usage. On a continuous heat scale, the
-    palest step means "near zero" and is allowed to sink toward the surface.
+    palest step means "near zero" and is allowed to sink toward the chart background.
     Discrete ordered marks have no such excuse, so `--ordinal` promotes the same
     measurement to a mandatory check.
     """
@@ -307,7 +300,7 @@ def check_ramp(palette: list[str], mode: str, surface: str, ordinal: bool) -> li
         if mode == "light"
         else min(palette, key=lambda c: oklch(c)[0])
     )
-    ratio = contrast(pale, surface)
+    ratio = contrast(pale, chart_background)
     if ratio >= RAMP_PALE_END_FLOOR:
         pale_state, note = "pass", ""
     elif ordinal:
@@ -316,10 +309,10 @@ def check_ramp(palette: list[str], mode: str, surface: str, ordinal: bool) -> li
     else:
         pale_state = "warn"
         note = (
-            f" - under {RAMP_PALE_END_FLOOR:g}:1, so this step reads as empty surface; "
-            "fine when it means near-zero on a heat scale, not for ordered marks"
+            f" - under {RAMP_PALE_END_FLOOR:g}:1, so this step blends into the chart background. "
+            "Use it for near-zero values on a sequential scale only."
         )
-    checks.append(("Pale end vs surface", pale_state, f"{pale} at {ratio:.2f}:1" + note))
+    checks.append(("Contrast at the low end", pale_state, f"{pale} at {ratio:.2f}:1" + note))
 
     hues = sorted(oklch(c)[2] for c in palette)
     gaps = [b - a for a, b in zip(hues, hues[1:], strict=False)]
@@ -346,7 +339,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description="Validate a chart palette against measurable colour rules."
     )
-    parser.add_argument("palette", help="comma-separated hex values, in slot order")
+    parser.add_argument("palette", help="comma-separated hex values, in palette order")
     parser.add_argument(
         "--mode",
         choices=("light", "dark"),
@@ -354,7 +347,8 @@ def main() -> int:
         help="which render mode the palette is stepped for",
     )
     parser.add_argument(
-        "--surface", default=None, help="chart surface hex; defaults to the mode's surface"
+        "--chart-background",
+        help="chart background hex value (defaults to the house colour for the selected mode)",
     )
     parser.add_argument(
         "--pairs",
@@ -365,28 +359,32 @@ def main() -> int:
     parser.add_argument(
         "--ramp",
         action="store_true",
-        help="validate as a magnitude ramp instead of identity colours",
+        help="check sequential colours instead of categorical colours",
     )
     parser.add_argument(
-        "--ordinal", action="store_true", help="ramp mode for discrete ordered marks"
+        "--ordinal",
+        action="store_true",
+        help="check ordinal colours and require every step to stand out",
     )
     args = parser.parse_args()
 
     palette = [c for c in (part.strip(_SPACE) for part in args.palette.split(",")) if c]
-    surface = (args.surface or "").strip(_SPACE) or DEFAULT_SURFACE[args.mode]
+    chart_background = (args.chart_background or "").strip(_SPACE) or DEFAULT_CHART_BACKGROUND[
+        args.mode
+    ]
     if not palette:
         parser.error("no colours given")
-    malformed = [c for c in (*palette, surface) if not HEX_RE.match(c)]
+    malformed = [c for c in (*palette, chart_background) if not HEX_RE.match(c)]
     if malformed:
         parser.error(f"not #rrggbb hex: {', '.join(malformed)}")
 
     if args.ramp or args.ordinal:
-        checks = check_ramp(palette, args.mode, surface, args.ordinal)
+        checks = check_ramp(palette, args.mode, chart_background, args.ordinal)
         kind = "ordinal ramp" if args.ordinal else "ramp"
     else:
-        checks = check_categorical(palette, args.mode, surface, args.pairs)
+        checks = check_categorical(palette, args.mode, chart_background, args.pairs)
         kind = "categorical"
-    print(f"\n{kind} palette, {args.mode} mode on {surface}: {len(palette)} colours")
+    print(f"\n{kind} palette, {args.mode} mode on {chart_background}: {len(palette)} colours")
     for name, state, detail in checks:
         print(f"  [{state.upper():4}] {name:20} {detail}")
 

@@ -11,20 +11,35 @@ repos:
     hooks:
       - id: mypy
         files: ^(skills/.*/scripts|tools)/(?!test_).*\.py$
-        # Strictness is configured in pyproject.toml [tool.mypy].
 
   - repo: local
     hooks:
-      - id: pytest
-        name: pytest
-        entry: uv run pytest
+      - id: pytest-package
+        name: Check skill frontmatter, package manifests, and the OpenCode adapter
+        entry: uv run pytest tools/test_package.py
         language: system
         pass_filenames: false
-        files: ^(skills/|tools/|\.claude-plugin/|\.codex-plugin/|package\.json$|CHANGELOG\.md$|LICENSE(?:\..*)?$)
+        files: |
+          (?x)^(
+            skills/[^/]+/(SKILL\.md|agents/openai\.yaml) |
+            tools/test_package\.py |
+            opencode\.js |
+            (package|plugin)\.json |
+            \.claude-plugin/(plugin|marketplace)\.json |
+            \.agents/plugins/marketplace\.json |
+            pyproject\.toml | uv\.lock
+          )$
 
-      - id: swatches-up-to-date
-        name: swatches.html matches its generator
-        entry: uv run python tools/visualizing-data/build_swatches.py --check
+      - id: pytest-palette
+        name: Test the palette validator
+        entry: uv run pytest skills/visualizing-data/scripts
         language: system
         pass_filenames: false
-        files: ^(tools/visualizing-data/build_swatches\.py|skills/visualizing-data/assets/swatches\.html)$
+        files: ^skills/visualizing-data/scripts/
+
+      - id: pytest-style-guide
+        name: Test the visualization style guide
+        entry: uv run pytest tools/visualizing-data
+        language: system
+        pass_filenames: false
+        files: ^(tools/visualizing-data/|skills/visualizing-data/assets/)

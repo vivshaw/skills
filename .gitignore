@@ -1,6 +1,3 @@
-.worktrees/
-.loam/
-
 # Python toolchain
 .venv/
 __pycache__/

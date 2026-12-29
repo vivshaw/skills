@@ -1,9 +1,3 @@
 - support Linear integration?
-- deslop:
-  - prose pass: checklist for every file. if code file, comments skill. if md, writing skills
-  - static pass: ratchet up linter, typechecker, formatter to max. circular dep checker. knip. then fix anything exposed.
-  - tests pass: add unit tests if missing.
-  - code pass: checklist for every file.
-  - arch pass: duplication, complexity, idiomatic code, modularity. ruthlessly pursue simplicity, directness, and concision above all else. use the Loam code review skill
-- further principles/You might like if... rework
-- harness managed worktrees too complex?
+- more deslop cues: "honestly"... go look up relevant articles and hunt for ideas?
+- consolidate more of the writing skills into technical-writing?

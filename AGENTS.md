@@ -1,39 +1,14 @@
 # AGENTS.md
 
-Working guide for `vivshaw/skills`, viv shaw's portable Agent Skills package.
+Working guide for `vivshaw/skills`, viv shaw's personal agent skill suite. `vivshaw/skills` is a single package of software engineering, writing, and data visualization skills. It is portable across harnesses.
 
-## What This Repo Is
+See [CONTRIBUTING.md](./docs/CONTRIBUTING.md) for specifics on the dev workflow.
 
-vivshaw/skills is one package currently containing only the `visualizing-data` skill. It supports Agent Plugins clients, Claude Code, Codex, OpenCode, and Pi.
+## Developer tools
 
-## Structure
+Use the included Nix shell for all developer tools.
 
-- `skills/`: canonical skill definitions.
-- `plugin.json`: portable Agent Plugins manifest.
-- `.claude-plugin/`: Claude Code manifest and repository marketplace.
-- `.codex-plugin/plugin.json`: Codex manifest pointing at `skills/`.
-- `.agents/plugins/marketplace.json`: Codex repository marketplace.
-- `opencode.js` and `package.json`: dependency-free OpenCode adapter, Pi manifest, and npm metadata.
-- `tools/`: repository maintenance scripts.
-
-## Licensing
-
-The package is CC BY-SA 4.0. Preserve all applicable notices when importing or adapting material:
-
-- Original content: `LICENSE`
-- Material from ed3dai/ed3d-plugins: `LICENSE.ed3d-plugins`
-- Material from obra/superpowers: `LICENSE.superpowers`
-- Material from AminBlg/SimpleEnglish: `LICENSE.SimpleEnglish`
-
-Preserve `skills/visualizing-data/assets/fonts/OFL.txt` for the bundled Inter typeface. Keep the README Credits section current.
-
-Use Playwright's isolated browser for visualization checks. Never launch an installed browser binary directly; on macOS it can hand commands to the user's live session.
-
-## Required Tooling
-
-The Python toolchain supports repository checks. See `docs/CONTRIBUTING.md`.
-
-## Adding Skills
+## Adding skills
 
 1. Check the existing skills for overlap before adding a new one.
 2. Create `skills/<name>/SKILL.md` with Agent Skills-compatible `name` and `description` frontmatter.
@@ -41,10 +16,14 @@ The Python toolchain supports repository checks. See `docs/CONTRIBUTING.md`.
 4. Use bare globally unique skill names in references.
 5. Update the README contents and preserve upstream licenses.
 
-Do not add custom agents. Put delegated behavior in a skill or adjacent prompt resource and use each host's native generic subagents.
+Ensure your skill can work across all supported harnesses. Do not add custom agents. Put delegated behavior in a skill or adjacent prompt resource and use each host's native generic subagents. Do not add hooks, or reference harness-specific tools or internals.
 
-## Committing And Releasing
+Always reference other skills in backticks, as "the `bar` skill", or "`bar`".
+
+Use the [standard frontmatter fields](https://agentskills.io/specification#frontmatter). The only extension is `disable-model-invocation`.
+
+## Committing and releasing
 
 - Use Conventional Commits with a scope, following recent history.
-- Keep `CHANGELOG.md` in Keep a Changelog format. Use `repo`, `skills`, `claude`, `codex`, `opencode`, or `pi` scopes as appropriate. Keep descriptions concise.
-- Follow Semantic Versioning. Keep `plugin.json`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.codex-plugin/plugin.json`, `package.json`, the changelog release, and tag synchronized.
+- Follow Semantic Versioning. Keep the version in `plugin.json`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, and `package.json` in sync with the release tag.
+- If you merging in code from an external OSS skill, preserve its license and update the [README credits section](./README.md#credits).

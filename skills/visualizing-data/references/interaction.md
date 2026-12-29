@@ -1,28 +1,39 @@
 # Interaction
 
-An HTML or SVG chart should be interactive. The hover layer is part of the deliverable. The only product form that ships without one is a bare stat tile with no plot. The bundled reference sheet is a static construction specimen: it demonstrates marks, spacing, and colour, not production interaction. Do not copy that omission into a product chart.
+Make full-sized HTML and SVG charts interactive.
+
+Meters, hero figures, and stat tiles need neither tooltips nor tables when accessible text gives every label and value. For example, "19 GB of 50 GB used" tells readers both the current value and the limit.
+
+Keep [sparklines](marks.md#figures-when-the-form-is-a-number) static. Describe the trend and time period in accessible text. Leave the sparkline out of the tab order.
+
+---
 
 ## Tooltips and hover
 
-**Tooltips enhance; they never gate.** Every value a tooltip shows is reachable without a pointer, through a direct label, an axis, or the table view. Keyboard focus shows exactly what hover shows.
-
-- **On line and area charts, a crosshair tracks the X.** A vertical hairline tracks the pointer and snaps to the nearest data position. Readers aim at a date, not at a 2px line.
-- **On bars and cells, the mark is the target.** No crosshair. Each bar, segment, dot or heat cell has its own tooltip, and the hovered mark visibly responds with a slight lift or lightening.
-- **One tooltip lists every series at that X.** The pointer should never have to land on a particular line to get its number.
+**Tooltips should enhance, never gate.** Every value a tooltip shows must be reachable without a pointer, through a direct label, an axis, or the table view. Keyboard focus should show exactly what hover shows.
+- **On line and area charts, tracks the X with a crosshair.** Use a vertical hairline to track the pointer. Snap it to the nearest data position. Readers aim at a date, not at a 2px line.
+- **On bars and cells, the mark is the target.** Don't use a crosshair. Each bar, segment, dot or heat cell should have its own tooltip. The hovered mark should visibly respond with a slight lift or lightening.
+- **Lists every series at the hovered X in a single tooltip.** The pointer should never have to land on a particular line to get its number.
 - **The value leads, the label follows.** In a tooltip the number is the strong, high-contrast element and the series name is secondary. This is the inverse of a legend, because here the reader already knows which series they are asking about.
 - **Key series with a short stroke, not a filled box.** At tooltip density, a solid swatch is heavy colour doing a label's job. Legends should still mirror the mark: a rect for bars and areas, a line for lines, a dot for scatter.
-- **The hit target is bigger than the mark.** It includes the 2px surface gap and then some: at least 24px. An 8px scatter dot is an inaccessibly small pinpoint. For dense scatter, use a nearest-point layer so the pointer only has to be *closest*.
-- **A value that would not fit on its mark lives in the tooltip.** It stays in the table view, so it's never gated behind a hover.
+- **The hit target must be large enough for accessibility.** It should be at least 24px. It's OK for the target to be larger than the visual mark, as an 8px scatter dot is an inaccessibly small pinpoint. For dense scatter, use a nearest-point layer so the pointer only has to be *closest*.
+- **A value that can't fit on its mark should live in the tooltip.** It should also be represented in the table view, so it's never gated behind a hover.
+
+---
 
 ## Filters and time ranges
 
-Filters are ordinary form controls, not chart marks. Build them with plain HTML styled to match the chart chrome. How to position them:
+Use standard HTML form controls for filters. Match the chart's text, background, and border colours.
 
-- **One row, above everything they scope.** Never inside a chart card, never per chart. If one chart needs its own range, it belongs on a different page.
-- **Date range first.** This is the most common control readers would reach for. Offer context-relevant presets: today, last 7 / 30 / 90 days, month to date. Put them before a custom range. Nobody wants to fight a calendar grid to say "last 30 days".
-- **Filters scope everything below them.** Every chart, stat and table should re-render against the same slice and the numbers should always agree.
-- **Refetch keeps the frame.** While data reloads, charts hold their previous render at reduced opacity. No skeleton, no layout jump, no flash.
+- **Place in a single row, above everything they apply.** Never place them inside a chart card. Never use a separate filter per chart. If one chart needs its own range, it belongs on a different page.
+- **Place date ranges first.** This is the most common control readers would reach for. Offer context-relevant presets: today, last 7 / 30 / 90 days, month to date. Put them before a custom range. Nobody wants to fight a calendar grid to say "last 30 days".
+- **Filters should filter everything below them.** Every chart, stat and table should re-render against the same slice and the numbers should always agree.
+- **While refetching, keep the frame.** While data reloads, charts should continue to show their previous render at reduced opacity. No skeletons, layout jump, or flashes of content.
+
+---
 
 ## The table view
 
-Every chart has one. This is the reason the rest of the rules can stay relaxed. It is a plain `<table>` with the same numbers, reachable from a toggle on the figure. This makes each chart usable with a screen reader, with a printer, with `forced-colors`, or by anyone who just wants the actual figures. Build it from the same data array that drew the chart, so the two cannot drift.
+Give every full-sized chart a table view. Build the `<table>` from the same data as the plot so the values always agree. Add a toggle to the figure so readers can open the table.
+
+Check a data point on your chart with both the pointer and the keyboard. Confirm that both tooltip readings match the table.

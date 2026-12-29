@@ -1,11 +1,12 @@
 {
   "name": "skills",
-  "version": "7.0.0",
-  "description": "Portable skill for data visualization",
+  "version": "8.0.0",
+  "description": "viv shaw's personal agent skill suite",
   "author": {
-    "name": "vivshaw"
+    "name": "viv shaw",
+    "url": "https://vivsha.ws"
   },
   "homepage": "https://github.com/vivshaw/skills",
   "repository": "https://github.com/vivshaw/skills",
-  "license": "CC-BY-SA-4.0"
+  "license": "MIT"
 }

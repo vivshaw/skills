@@ -1,6 +1,5 @@
 {
-  # Python toolchain for skill resources and repository tools.
-  description = "python toolchain for vivshaw/skills";
+  description = "Development environment for vivshaw/skills";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -15,9 +14,10 @@
         devShells.default = pkgs.mkShell {
           packages = with pkgs; [
             git
+            nodejs
+            bun
             python3
             uv
-            ruff
             pre-commit
           ];
 
